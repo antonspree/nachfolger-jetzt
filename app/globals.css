@@ -1,27 +1,204 @@
+/*
+  nachfolger.jetzt — marketing UI aligned with modern product landings
+  (clear hierarchy, light surfaces, one accent, soft radius, single geometric sans).
+*/
+
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    /* Accent — ruhig, distinkt (nicht 1:1 Expo-Farbe) */
+    --color-accent: #0d9488;
+    --color-accent-hover: #0f766e;
+    --color-accent-subtle: #ccfbf1;
+
+    --color-bg: #ffffff;
+    --color-bg-elevated: #fafafa;
+    --color-bg-subtle: #f4f4f5;
+    --color-bg-muted: #e4e4e7;
+    --color-border: #e4e4e7;
+    --color-border-strong: #d4d4d8;
+    --color-text-muted: #71717a;
+    --color-text-secondary: #52525b;
+    --color-text: #18181b;
+    --color-text-inverse: #fafafa;
+    /* Footer / dunkle Sektionen */
+    --color-surface-dark: #0a0a0a;
+    --color-surface-dark-muted: #a1a1aa;
+
+    --background: var(--color-bg);
+    --foreground: var(--color-text);
+    --card: var(--color-bg);
+    --card-foreground: var(--color-text);
+    --popover: var(--color-bg);
+    --popover-foreground: var(--color-text);
+    --primary: var(--color-accent);
+    --primary-foreground: #ffffff;
+    --secondary: var(--color-bg-subtle);
+    --secondary-foreground: var(--color-text);
+    --muted: var(--color-bg-elevated);
+    --muted-foreground: var(--color-text-secondary);
+    --accent: var(--color-bg-subtle);
+    --accent-foreground: var(--color-text);
+    --destructive: #b91c1c;
+    --border: var(--color-border);
+    --input: var(--color-border);
+    --ring: var(--color-accent);
+    --chart-1: #0d9488;
+    --chart-2: #52525b;
+    --chart-3: #18181b;
+    --chart-4: #a1a1aa;
+    --chart-5: #3f3f46;
+    --radius: 0.75rem;
+    --sidebar: var(--color-bg-subtle);
+    --sidebar-foreground: var(--color-text);
+    --sidebar-primary: var(--color-accent);
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: var(--color-bg-muted);
+    --sidebar-accent-foreground: var(--color-text);
+    --sidebar-border: var(--color-border);
+    --sidebar-ring: var(--color-accent);
+  }
+
+  .theme {
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-sans);
+  }
+
+  * {
+    @apply border-border;
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-[var(--color-accent)] ring-offset-2 ring-offset-[var(--color-bg)];
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .type-h1-hero {
+    @apply text-[2.5rem] font-semibold leading-[1.1] tracking-[-0.03em] text-[var(--color-text)] sm:text-5xl md:text-6xl lg:text-[3.5rem];
+  }
+  .type-h2 {
+    @apply text-3xl font-semibold leading-tight tracking-[-0.02em] text-[var(--color-text)] sm:text-4xl md:text-[2.5rem];
+  }
+  .type-h3 {
+    @apply text-xl font-semibold leading-snug tracking-[-0.01em] text-[var(--color-text)] sm:text-2xl md:text-3xl;
+  }
+  .type-lead {
+    @apply text-base font-normal leading-relaxed text-[var(--color-text-secondary)] sm:text-lg;
+  }
+  .type-body {
+    @apply text-base font-normal leading-[1.7] text-[var(--color-text)];
+  }
+  .type-eyebrow {
+    @apply text-sm font-semibold leading-none text-[var(--color-accent)] sm:text-base;
+  }
+  .type-eyebrow-muted {
+    @apply text-sm font-medium leading-none text-[var(--color-text-muted)];
+  }
+  .type-button {
+    @apply text-sm font-semibold;
+  }
+  .type-small-meta {
+    @apply text-sm font-normal leading-relaxed text-[var(--color-text-secondary)];
+  }
+  .section-y {
+    @apply py-20 md:py-28;
+  }
+  .content-narrow {
+    @apply max-w-content mx-auto w-full;
+  }
+  .section-muted {
+    @apply bg-[var(--color-bg-elevated)];
+  }
+  .market-card {
+    @apply rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-8;
+  }
+  .reveal {
+    @apply translate-y-2 opacity-0;
+    animation: reveal-in 0.35s ease-out forwards;
+  }
+  .reveal-stagger-1 {
+    animation-delay: 0ms;
+  }
+  .reveal-stagger-2 {
+    animation-delay: 80ms;
+  }
+  .reveal-stagger-3 {
+    animation-delay: 160ms;
+  }
+  .reveal-stagger-4 {
+    animation-delay: 220ms;
+  }
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .image-bw {
+    @apply grayscale;
+  }
+  .image-bw-hover-color {
+    @apply grayscale transition-[filter,transform] duration-500 ease-out;
+  }
+  .image-bw-hover-color:hover {
+    @apply grayscale-0;
+  }
+  .link-underline {
+    @apply relative inline-block font-medium text-[var(--color-accent)] no-underline;
+  }
+  .link-underline::after {
+    content: "";
+    @apply pointer-events-none absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 bg-[var(--color-accent)] transition-transform duration-200 ease-out;
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    @apply scale-x-100;
+  }
+  .page-transition {
+    animation: page-fade 0.2s ease-out;
+  }
+  @keyframes page-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .card-hover-scale {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .card-hover-scale:hover {
+    transform: translateY(-2px);
+  }
+  .drop-cap::first-letter {
+    float: left;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 3.5rem;
+    line-height: 0.9;
+    padding-right: 0.35rem;
+    font-weight: 600;
+    color: var(--color-accent);
   }
 }
